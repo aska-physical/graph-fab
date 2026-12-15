@@ -1,0 +1,60 @@
+{
+  "schema_version": "graph-fab-sturm-receipt-v1",
+  "study": "studies/sturm-habicht-spectral-cert",
+  "certificate_file": "certificate.txt",
+  "certificate_bytes": 7834,
+  "certificate_sha256": "426c8d06c8b97c03431b44b970839a18c0df5abfdcb4ab76c7dd51e861627389",
+  "cases": {
+    "total": 83,
+    "torus": 8,
+    "fab": 8,
+    "trap": 5,
+    "null_lap": 25,
+    "null_sym": 25,
+    "ctrl": 12
+  },
+  "exact_oracles": [
+    "faddeev_leverrier_cayley_hamilton_sturm_habicht_hankel",
+    "sylvester_bunch_kaufman_pldl_congruence",
+    "shifted_descartes_sign_variations",
+    "hermite_window_localizer_inertia"
+  ],
+  "five_way_parity": {
+    "python_I_B": "426c8d06c8b97c03431b44b970839a18c0df5abfdcb4ab76c7dd51e861627389",
+    "python_I_O_B": "426c8d06c8b97c03431b44b970839a18c0df5abfdcb4ab76c7dd51e861627389",
+    "python_I_B_Werror": "426c8d06c8b97c03431b44b970839a18c0df5abfdcb4ab76c7dd51e861627389",
+    "c11_O3_pedantic": "426c8d06c8b97c03431b44b970839a18c0df5abfdcb4ab76c7dd51e861627389",
+    "c11_asan_ubsan": "426c8d06c8b97c03431b44b970839a18c0df5abfdcb4ab76c7dd51e861627389",
+    "all_equal": true,
+    "stderr_bytes": 0
+  },
+  "c11_constraints": {
+    "standard": "c11",
+    "pedantic_werror": true,
+    "asan_ubsan_clean": true,
+    "floating_point_ops": 0,
+    "math_h_included": false,
+    "dynamic_allocations": 0,
+    "max_bigint_bits": 5120
+  },
+  "mutations": {
+    "api_mutants_killed": 18,
+    "api_mutants_total": 18,
+    "cert_mutants_killed": 19,
+    "cert_mutants_total": 19,
+    "total_killed": 37,
+    "total_mutants": 37,
+    "kill_rate_percent": 100,
+    "bare_asserts": 0,
+    "verified_under_I_O_B": true,
+    "verified_against_c11": true
+  },
+  "float64_trap_comparison": {
+    "zero_tolerance": "1e-12",
+    "binary64_exact_traps": 2,
+    "jacobi_misclassified": 4,
+    "lapack_dsyevd_misclassified": 5,
+    "total_traps": 5
+  },
+  "peak_child_rss_mib_limit": 250
+}

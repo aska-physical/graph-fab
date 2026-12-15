@@ -1,0 +1,43 @@
+name: Sturm-Habicht Spectral Certifier
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/sturm-habicht-spectral-cert/**"
+      - ".github/workflows/sturm-habicht-spectral-cert.yml"
+  pull_request:
+    paths:
+      - "studies/sturm-habicht-spectral-cert/**"
+      - ".github/workflows/sturm-habicht-spectral-cert.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      HF_HUB_OFFLINE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      WEIGHTS: "0"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Check C compiler
+        run: cc --version
+
+      - name: Run full Sturm-Habicht verification suite
+        run: sh studies/sturm-habicht-spectral-cert/check.sh
